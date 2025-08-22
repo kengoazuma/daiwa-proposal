@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大和ハウス工業株式会社様へのご提案 | コクヨ株式会社</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutral Harmony -->
+    <!-- Application Structure Plan: 
+        このSPAは、従来のプレゼンテーション形式から脱却し、ユーザーが能動的に情報を探索できる「課題解決ストーリー」として構成されています。
+        1. **ヘッダーとナビゲーション**: ページ全体へのアクセス性を高めるため、主要セクション（課題、提案、効果）へのリンクを配置した追従型ヘッダーを設置。
+        2. **イントロダクション**: 提案の核心を一目で理解できるよう、大和ハウス工業様のビジョンと本提案の目的を簡潔に提示。
+        3. **課題セクション**: 3つの主要な課題をカード形式で視覚的に提示。これにより、複雑な情報を整理し、ユーザーが各課題を個別に認識しやすくします。
+        4. **提案セクション（インタラクティブ・コア）**: 2つのサービスを切り替え可能なタブで表示。ユーザーがサービスを選択すると、そのサービスがどの課題をどのように解決するかが視覚的なダイアグラム（HTML/CSSで構築）で示されます。このインタラクティブな設計は、単なる情報提供ではなく、「もしこのサービスを導入したら」という具体的なイメージを喚起させ、理解を深めることを目的としています。
+        5. **効果とQ&Aセクション**: 期待される効果を明確にリストアップし、想定問答をアコーディオン形式で実装。これにより、情報量を維持しつつも、すっきりとしたUIを実現し、ユーザーが必要な情報に容易にアクセスできるようにしました。
+        この構造は、ユーザーを「なぜ（課題）→どうやって（提案）→どうなる（効果）」という論理的な思考の流れに沿って導き、提案内容の納得感を最大化するために選択されました。
+    -->
+    <!-- Visualization & Content Choices: 
+        - **課題のカード化**: 目的: 情報整理。手法: HTML/CSSカードレイアウト。インタラクション: なし。理由: 3つの主要テーマを明確に分離し、視覚的な区切りを提供するため。
+        - **働きがい実感度チャート**: 目的: データの視覚的強調。手法: Chart.jsによるドーナツチャート。インタラクション: ホバー時のツールチップ表示。理由: 「83%」という数値をテキストだけでなくグラフで示すことで、貴社の強みを直感的に伝え、同時に若年層の課題への関心を引くため。
+        - **サービスと課題の関連図**: 目的: 関係性の可視化。手法: HTML/CSS (Flexbox/Grid)によるダイアグラム。インタラクション: タブ切り替えで表示内容が変化。理由: 提案サービスが単体で存在するのではなく、特定された経営課題に直接的に貢献することを視覚的に結びつけ、説得力を高めるため。
+        - **Q&Aアコーディオン**: 目的: 情報の段階的開示。手法: HTML/CSSとJavaScriptによる表示切り替え。インタラクション: クリックで回答を展開/収納。理由: ページを冗長にすることなく詳細情報を提供し、ユーザーの興味に応じた情報探索を可能にするため。
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: #FDFBF7;
+            color: #333333;
+        }
+        .tab-active {
+            background-color: #005CAF;
+            color: #FFFFFF;
+            border-color: #005CAF;
+        }
+        .tab-inactive {
+            background-color: #FFFFFF;
+            color: #005CAF;
+            border-color: #005CAF;
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        .chart-container {
+            position: relative; 
+            width: 100%; 
+            max-width: 280px; 
+            margin-left: auto; 
+            margin-right: auto; 
+            height: 280px;
+            max-height: 280px;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header id="header" class="bg-white/80 backdrop-blur-md shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <div class="text-lg font-bold text-gray-800">
+                <span class="text-blue-800">コクヨ株式会社</span>からのご提案
+            </div>
+            <nav class="hidden md:flex space-x-8">
+                <a href="#challenges" class="text-gray-600 hover:text-blue-800 transition">貴社の課題と機会</a>
+                <a href="#solutions" class="text-gray-600 hover:text-blue-800 transition">ご提案サービス</a>
+                <a href="#effects" class="text-gray-600 hover:text-blue-800 transition">期待される効果</a>
+                <a href="#faq" class="text-gray-600 hover:text-blue-800 transition">想定問答</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+
+        <section class="text-center mb-20">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">大和ハウス工業株式会社 様</h1>
+            <p class="text-xl text-gray-600">次世代人財育成とイノベーション創出に向けたご提案</p>
+            <div class="mt-8 max-w-3xl mx-auto text-left bg-white p-8 rounded-xl shadow-lg border border-gray-200">
+                <p class="text-gray-700 leading-relaxed">
+                    貴社の「人財」を価値創造の源泉とする理念と、「創業100周年に売上高10兆円」という壮大な夢に深く感銘を受けております。この未来への投資をさらに加速させるため、コクヨが提供するサービスが**「個と組織の成長」**を促進し、**「イノベーション創出」**と**「経営効率の向上」**にいかに貢献できるかをご提案いたします。
+                </p>
+            </div>
+        </section>
+
+        <section id="challenges" class="mb-20 scroll-mt-20">
+            <h2 class="text-3xl font-bold text-center mb-4 text-gray-800">変革期における3つの機会</h2>
+            <p class="text-center text-gray-600 mb-12 max-w-3xl mx-auto">外部環境が変化する中、貴社の持続的成長には、人財に関する以下のテーマへの取り組みが重要です。</p>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-xl shadow-lg border border-gray-200 hover:shadow-xl transition-shadow duration-300">
+                    <div class="flex items-center mb-4">
+                        <div class="text-3xl mr-4">👤</div>
+                        <h3 class="text-xl font-bold text-blue-800">次世代経営人財の育成加速</h3>
+                    </div>
+                    <p class="text-gray-600">「経営を任せられる人財プール」の拡充に向け、激変する環境に対応できる多様な視点と実践的な経験の獲得が求められます。</p>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-lg border border-gray-200 hover:shadow-xl transition-shadow duration-300">
+                    <div class="flex items-center mb-4">
+                        <div class="text-3xl mr-4">🚀</div>
+                        <h3 class="text-xl font-bold text-blue-800">生産性向上と新規事業創出</h3>
+                    </div>
+                    <p class="text-gray-600">「2024年問題」への対応と生産性向上が喫緊の課題です。外部の専門知見を活用し、新たな事業の柱の創出を加速させる好機です。</p>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-lg border border-gray-200 hover:shadow-xl transition-shadow duration-300">
+                    <div class="flex items-center mb-4">
+                        <div class="text-3xl mr-4">💡</div>
+                        <h3 class="text-xl font-bold text-blue-800">働きがいとエンゲージメント向上</h3>
+                    </div>
+                    <p class="text-gray-600">高い水準を維持しつつ、特に若年層の「成長実感」をさらに高め、一人ひとりが輝ける環境の整備が継続的に求められます。</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="solutions" class="mb-20 scroll-mt-20">
+            <h2 class="text-3xl font-bold text-center mb-4 text-gray-800">2つのサービスによる課題解決</h2>
+            <p class="text-center text-gray-600 mb-12 max-w-3xl mx-auto">これらの課題と機会に対し、コクヨは以下の2つのサービスを通じて、貴社の人財戦略と事業推進に貢献できると確信しております。</p>
+            <div class="flex justify-center mb-8">
+                <button id="tab-pandoor" class="tab-button tab-active text-lg font-bold py-3 px-8 rounded-l-full border-2 transition">pandoor</button>
+                <button id="tab-agent" class="tab-button tab-inactive text-lg font-bold py-3 px-8 rounded-r-full border-2 transition">伴走型複業エージェント</button>
+            </div>
+
+            <div id="content-pandoor" class="solution-content">
+                <div class="bg-white p-8 rounded-xl shadow-lg border border-gray-200">
+                    <h3 class="text-2xl font-bold text-blue-800 mb-2">異業種間協働プログラム「pandoor」</h3>
+                    <p class="text-gray-600 mb-6">社員を他社（中小・ベンチャー企業）へ派遣する「越境学習」プログラム。コクヨが伴走型で支援し、次世代リーダーを育成します。</p>
+                    <div class="grid md:grid-cols-2 gap-8 items-center">
+                        <div>
+                            <h4 class="font-bold text-lg mb-4">「pandoor」がもたらす貢献</h4>
+                            <ul class="space-y-4">
+                                <li class="flex items-start">
+                                    <span class="text-green-500 mr-3 mt-1">✔</span>
+                                    <div><strong class="text-gray-800">経営視点の獲得：</strong>他社での実務を通じ、裁量権を持って課題解決に取り組むことで、次世代経営人財を育成します。</div>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-green-500 mr-3 mt-1">✔</span>
+                                    <div><strong class="text-gray-800">スキルアップと実行力向上：</strong>多様な現場課題に触れ、創造力や実行力を高め、人財基盤を強化します。</div>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-green-500 mr-3 mt-1">✔</span>
+                                    <div><strong class="text-gray-800">エンゲージメント向上：</strong>新たな挑戦と貢献の実感が、自社への感謝や現業へのモチベーションを高めます。</div>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="text-center">
+                             <h4 class="font-bold text-lg mb-2">貴社の働きがい実感度</h4>
+                             <div class="chart-container">
+                                <canvas id="engagementChart"></canvas>
+                             </div>
+                             <p class="text-sm text-gray-500 mt-2">高い水準を維持しつつ、越境学習は特に若年層の成長実感に繋がります。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="content-agent" class="solution-content hidden">
+                <div class="bg-white p-8 rounded-xl shadow-lg border border-gray-200">
+                    <h3 class="text-2xl font-bold text-blue-800 mb-2">伴走型複業エージェントサービス</h3>
+                    <p class="text-gray-600 mb-6">外部の専門スキルを持つプロ人材を紹介し、プロジェクトの組成から実行までを伴走型で支援。イノベーションを加速します。</p>
+                    <div class="space-y-4">
+                        <div class="flex items-start p-4 bg-gray-50 rounded-lg">
+                            <span class="text-2xl mr-4">🚀</span>
+                            <div>
+                                <h4 class="font-bold text-gray-800">新規事業創出の加速</h4>
+                                <p class="text-gray-600">「Daiwa Future100」を補完し、新規事業立ち上げ経験者等のプロ人材がスピーディーな成長を実現します。</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start p-4 bg-gray-50 rounded-lg">
+                            <span class="text-2xl mr-4">💻</span>
+                            <div>
+                                <h4 class="font-bold text-gray-800">DX推進と経営効率化</h4>
+                                <p class="text-gray-600">専門家が「実行フェーズ」まで関与し、即効性のある成果と内製化の知見を提供します。</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start p-4 bg-gray-50 rounded-lg">
+                            <span class="text-2xl mr-4">⚖️</span>
+                            <div>
+                                <h4 class="font-bold text-gray-800">専門領域の課題解決</h4>
+                                <p class="text-gray-600">法務・財務など、実務経験豊富なプロ人材が社内リソースを補完し、複雑な課題を解決します。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="effects" class="mb-20 scroll-mt-20">
+            <h2 class="text-3xl font-bold text-center mb-4 text-gray-800">期待される効果</h2>
+            <p class="text-center text-gray-600 mb-12 max-w-3xl mx-auto">本提案を通じて、貴社の人財と事業に好循環を生み出し、持続的な成長を強力に推進します。</p>
+            <div class="max-w-4xl mx-auto bg-white p-8 rounded-xl shadow-lg border border-gray-200">
+                <div class="grid md:grid-cols-3 gap-8 text-center">
+                    <div>
+                        <div class="text-4xl mb-4">📈</div>
+                        <h3 class="text-xl font-bold text-blue-800 mb-2">個と組織の持続的な成長</h3>
+                        <p class="text-gray-600">社員の自律的成長を促し、組織全体の活性化と生産性向上に貢献します。</p>
+                    </div>
+                    <div>
+                        <div class="text-4xl mb-4">💡</div>
+                        <h3 class="text-xl font-bold text-blue-800 mb-2">イノベーション創出の加速</h3>
+                        <p class="text-gray-600">外部の多様な知見を取り入れ、新規事業の探索や既存事業の変革を加速させます。</p>
+                    </div>
+                    <div>
+                        <div class="text-4xl mb-4">🏛️</div>
+                        <h3 class="text-xl font-bold text-blue-800 mb-2">強固な人財基盤と企業文化</h3>
+                        <p class="text-gray-600">挑戦と共創を尊ぶ文化を育み、貴社の「将来の夢」の実現を推進します。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="faq" class="scroll-mt-20">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">想定問答集</h2>
+            <div class="max-w-4xl mx-auto space-y-4">
+                <div class="accordion-item bg-white border border-gray-200 rounded-lg">
+                    <button class="accordion-header w-full text-left p-5 font-semibold text-gray-800 flex justify-between items-center">
+                        Q1: コスト対効果はどのように評価できますか？
+                        <span class="accordion-icon text-xl">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <p class="p-5 pt-0 text-gray-600">A1: 「伴走型支援」を特徴とし、人財育成効果の数値レポートやプロジェクト毎のKPI設定により、投資対効果を多角的に評価いただけます。</p>
+                    </div>
+                </div>
+                <div class="accordion-item bg-white border border-gray-200 rounded-lg">
+                    <button class="accordion-header w-full text-left p-5 font-semibold text-gray-800 flex justify-between items-center">
+                        Q2: 既存の人事制度や社内文化との整合性は？
+                        <span class="accordion-icon text-xl">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <p class="p-5 pt-0 text-gray-600">A2: 既存制度を「補完・強化」するものです。貴社の制度と連携し効果を最大化できるよう、綿密なすり合わせの上で導入設計を行います。</p>
+                    </div>
+                </div>
+                <div class="accordion-item bg-white border border-gray-200 rounded-lg">
+                    <button class="accordion-header w-full text-left p-5 font-semibold text-gray-800 flex justify-between items-center">
+                        Q3: 情報セキュリティや機密保持のリスクは？
+                        <span class="accordion-icon text-xl">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <p class="p-5 pt-0 text-gray-600">A3: 強固な情報セキュリティ体制を構築済みです。機密保持契約に加え、コクヨのPMが介在し、情報管理を含むリスクマネジメントを徹底します。</p>
+                    </div>
+                </div>
+                 <div class="accordion-item bg-white border border-gray-200 rounded-lg">
+                    <button class="accordion-header w-full text-left p-5 font-semibold text-gray-800 flex justify-between items-center">
+                        Q4: プログラムの導入規模や期間は柔軟に対応できますか？
+                        <span class="accordion-icon text-xl">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <p class="p-5 pt-0 text-gray-600">A4: はい、非常に柔軟に対応可能です。まずはスモールスタートで効果を検証し、貴社の状況に合わせたスケールアップをご提案できます。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-800 text-white mt-20">
+        <div class="container mx-auto px-6 py-8 text-center">
+            <p class="font-bold text-lg">コクヨ株式会社</p>
+            <p class="text-gray-400 mt-2">本ご提案にご興味をお持ちいただけましたら、ぜひ詳細なヒアリングの機会を頂戴できますと幸いです。</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const tabPandoor = document.getElementById('tab-pandoor');
+            const tabAgent = document.getElementById('tab-agent');
+            const contentPandoor = document.getElementById('content-pandoor');
+            const contentAgent = document.getElementById('content-agent');
+
+            function switchTab(activeTab, inactiveTab, activeContent, inactiveContent) {
+                activeTab.classList.remove('tab-inactive');
+                activeTab.classList.add('tab-active');
+                inactiveTab.classList.remove('tab-active');
+                inactiveTab.classList.add('tab-inactive');
+                activeContent.classList.remove('hidden');
+                inactiveContent.classList.add('hidden');
+            }
+
+            tabPandoor.addEventListener('click', () => {
+                switchTab(tabPandoor, tabAgent, contentPandoor, contentAgent);
+            });
+
+            tabAgent.addEventListener('click', () => {
+                switchTab(tabAgent, tabPandoor, contentAgent, contentPandoor);
+            });
+
+            const accordionItems = document.querySelectorAll('.accordion-item');
+            accordionItems.forEach(item => {
+                const header = item.querySelector('.accordion-header');
+                const content = item.querySelector('.accordion-content');
+                const icon = item.querySelector('.accordion-icon');
+                header.addEventListener('click', () => {
+                    const isOpen = content.style.maxHeight;
+                    accordionItems.forEach(i => {
+                        i.querySelector('.accordion-content').style.maxHeight = null;
+                        i.querySelector('.accordion-icon').textContent = '+';
+                    });
+                    if (!isOpen) {
+                        content.style.maxHeight = content.scrollHeight + 'px';
+                        icon.textContent = '-';
+                    }
+                });
+            });
+
+            const ctx = document.getElementById('engagementChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['働きがい実感', '未回答/その他'],
+                    datasets: [{
+                        data: [83, 17],
+                        backgroundColor: ['#005CAF', '#E0E0E0'],
+                        borderColor: ['#FFFFFF'],
+                        borderWidth: 4,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '70%',
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            enabled: true,
+                            callbacks: {
+                                label: function(context) {
+                                    return context.label + ': ' + context.raw + '%';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+            
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
